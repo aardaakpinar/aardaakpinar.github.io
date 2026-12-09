@@ -14,6 +14,7 @@ import TagList from "@/components/TagList.astro";
 import { getCopy, getSite } from "@/lib/content";
 import { formatBlogDate, formatLongDate } from "@/lib/date";
 import { fill, getPosts } from "@/lib/posts";
+import "@/styles/blog-index.css";
 import "@/styles/blog-post.css";
 
 export async function getStaticPaths() {
@@ -69,8 +70,8 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 				</div>
 
 				<footer class="post-footer">
-					<ShareBar url={url} title={post.title} />
 					<PostNav newer={newer} older={older} />
+					<ShareBar url={url} title={post.title} />
 				</footer>
 			</article>
 

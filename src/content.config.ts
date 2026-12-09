@@ -114,8 +114,6 @@ const copy = defineCollection({
 			tagDescription: z.string(),
 			tocHeading: z.string(),
 			shareHeading: z.string(),
-			copyLink: z.string(),
-			copied: z.string(),
 			shareOnX: z.string(),
 			shareOnLinkedIn: z.string(),
 			newer: z.string(),
