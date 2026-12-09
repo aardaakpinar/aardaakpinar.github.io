@@ -1,13 +1,19 @@
 ---
+import { Image } from "astro:assets";
 import { render } from "astro:content";
+import avatar from "@/assets/nar.png";
 import BaseLayout from "@/components/BaseLayout.astro";
-import PostNav from "@/components/PostNav.astro";
-import PostChrome from "@/components/PostChrome.astro";
-import TagList from "@/components/TagList.astro";
+import BlogNav from "@/components/BlogNav.astro";
 import Footer from "@/components/Footer.astro";
+import PostChrome from "@/components/PostChrome.astro";
+import PostCover from "@/components/PostCover.astro";
+import PostNav from "@/components/PostNav.astro";
+import PostToc from "@/components/PostToc.astro";
+import ShareBar from "@/components/ShareBar.astro";
+import TagList from "@/components/TagList.astro";
 import { getCopy, getSite } from "@/lib/content";
-import { getPosts, minutesLabel } from "@/lib/posts";
-import { formatLongDate } from "@/lib/date";
+import { formatBlogDate, formatLongDate } from "@/lib/date";
+import { fill, getPosts } from "@/lib/posts";
 import "@/styles/blog-post.css";
 
 export async function getStaticPaths() {
@@ -22,32 +28,61 @@ export async function getStaticPaths() {
 
 const [copy, site] = await Promise.all([getCopy(), getSite()]);
 const { post, newer, older } = Astro.props;
-const { Content } = await render(post.entry);
+const { Content, headings } = await render(post.entry);
+const { blog } = copy;
+const url = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
-<BaseLayout title={`${site.name} | ${post.title}`} description={post.description}>
+<BaseLayout title={`${site.name} | ${post.title}`} description={post.description} type="article" publishedAt={post.publishedAt}>
+	<BlogNav current="posts" />
 	<PostChrome />
+
 	<main class="site-shell">
-		<article class="section section--page blog-post">
-			<header class="blog-post-header">
-				<div class="blog-post-head">
-					<div class="blog-post-meta">
-						<time datetime={post.publishedAt.toISOString()}>{formatLongDate(post.publishedAt)}</time>
-						<span>{minutesLabel(copy.blog.minutesRead, post.minutes)}</span>
+		<div class="post-grid">
+			<article class="post-main">
+				<header class="post-header">
+					<TagList tags={post.tags} />
+					<h1>{post.title}</h1>
+					<p class="post-standfirst">{post.description}</p>
+
+					<div class="post-byline">
+						<Image class="author-avatar" src={avatar} alt="" width={44} height={44} loading="eager" decoding="async" />
+						<div>
+							<p class="byline-name">{site.name}</p>
+							<p class="byline-meta">
+								<time datetime={post.publishedAt.toISOString()}>{formatLongDate(post.publishedAt)}</time>
+								<span>{fill(blog.minutesRead, { n: post.minutes })}</span>
+								{post.updatedAt && <span>{fill(blog.updatedOn, { date: formatBlogDate(post.updatedAt) })}</span>}
+							</p>
+						</div>
 					</div>
+
+					<div class="post-banner" aria-hidden="true">
+						<PostCover seed={post.slug} />
+					</div>
+				</header>
+
+				<PostToc headings={headings} title={blog.tocHeading} variant="inline" />
+
+				<div class="prose">
+					<Content />
 				</div>
-				<h1>{post.title}</h1>
-				<p class="blog-post-description">{post.description}</p>
-				<TagList tags={post.tags} />
-			</header>
 
-			<div class="blog-post-content">
-				<Content />
+				<footer class="post-footer">
+					<ShareBar url={url} title={post.title} />
+					<PostNav newer={newer} older={older} />
+				</footer>
+			</article>
+
+			<div class="post-aside">
+				<PostToc headings={headings} title={blog.tocHeading} variant="aside" />
 			</div>
-
-			<PostNav newer={newer} older={older} />
-		</article>
+		</div>
 
 		<Footer />
 	</main>
+
+	<script>
+		import "@/scripts/toc";
+	</script>
 </BaseLayout>

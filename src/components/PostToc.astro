@@ -1,0 +1,47 @@
+---
+/** "On this page" list built from the post's h2/h3 headings. Rendered twice: a sticky aside on wide screens, a disclosure on narrow ones. */
+import "@/styles/blog-post.css";
+
+interface Heading {
+	depth: number;
+	slug: string;
+	text: string;
+}
+
+interface Props {
+	headings: Heading[];
+	title: string;
+	variant: "aside" | "inline";
+}
+
+const { headings, title, variant } = Astro.props;
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{
+	items.length >= 2 && (
+		variant === "inline" ? (
+			<details class="toc toc--inline" data-toc>
+				<summary>{title}</summary>
+				<ol>
+					{items.map((item) => (
+						<li class={item.depth === 3 ? "is-sub" : undefined}>
+							<a href={`#${item.slug}`}>{item.text}</a>
+						</li>
+					))}
+				</ol>
+			</details>
+		) : (
+			<nav class="toc toc--aside" aria-label={title} data-toc>
+				<p class="toc-title">{title}</p>
+				<ol>
+					{items.map((item) => (
+						<li class={item.depth === 3 ? "is-sub" : undefined}>
+							<a href={`#${item.slug}`}>{item.text}</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+		)
+	)
+}

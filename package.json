@@ -9,7 +9,8 @@
 		"check": "astro check"
 	},
 	"dependencies": {
-		"astro": "^7.4.1"
+		"astro": "^7.4.1",
+		"atmosky": "https://github.com/aardaakpinar/atmosky/releases/download/v1.0.1/atmosky-1.0.1.tgz"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",

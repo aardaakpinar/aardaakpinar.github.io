@@ -23,6 +23,7 @@
 
 	/* Typography */
 	--font-display: "Space Grotesk", sans-serif;
+	--font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 	--font-mono: "DM Mono", monospace;
 	--weight-regular: 400;
 	--weight-medium: 500;

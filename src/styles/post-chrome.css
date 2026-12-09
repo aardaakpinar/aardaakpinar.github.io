@@ -9,7 +9,7 @@
 	transform-origin: 0 50%;
 	z-index: 100;
 }
-/* Floating stack: back-to-top on top, back-to-all-posts underneath. */
+/* Floating back-to-top button. */
 .post-actions {
 	position: fixed;
 	right: 24px;
@@ -46,19 +46,8 @@
 .back-to-top:hover {
 	transform: translateY(-3px);
 }
-.post-back {
-	transition:
-		background var(--duration-fast) var(--ease-standard),
-		color var(--duration-fast) var(--ease-standard),
-		border-color var(--duration-fast) var(--ease-standard),
-		transform var(--duration-fast) var(--ease-standard);
-}
-.post-back:hover {
-	transform: translateY(-3px);
-}
 @media (prefers-reduced-motion: reduce) {
-	.back-to-top,
-	.post-back {
+	.back-to-top {
 		transition: none;
 	}
 }

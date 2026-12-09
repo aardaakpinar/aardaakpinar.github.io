@@ -1,0 +1,58 @@
+---
+import BaseLayout from "@/components/BaseLayout.astro";
+import BlogNav from "@/components/BlogNav.astro";
+import BlogSidebar from "@/components/BlogSidebar.astro";
+import BackToTop from "@/components/BackToTop.astro";
+import Footer from "@/components/Footer.astro";
+import PostCard from "@/components/PostCard.astro";
+import { getCopy, getSite } from "@/lib/content";
+import { countTags, fill, getPosts, slugify, type Post } from "@/lib/posts";
+import "@/styles/blog-index.css";
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return countTags(posts).map(([tag]) => ({
+		params: { tag: slugify(tag) },
+		props: { tag, posts: posts.filter((post) => post.tags.includes(tag)) },
+	}));
+}
+
+interface Props {
+	tag: string;
+	posts: Post[];
+}
+
+const [copy, site, allPosts] = await Promise.all([getCopy(), getSite(), getPosts()]);
+const { tag, posts } = Astro.props;
+const { blog } = copy;
+const title = fill(blog.tagTitle, { tag });
+const description = fill(blog.tagDescription, { tag });
+---
+
+<BaseLayout title={`${site.name} | ${title}`} description={description}>
+	<BlogNav current="posts" />
+
+	<main class="site-shell blog-page">
+		<header class="blog-masthead">
+			<div>
+				<h1>{title}</h1>
+				<p>{description}</p>
+			</div>
+		</header>
+
+		<div class="blog-layout">
+			<div class="blog-main">
+				<div class="post-list">
+					{posts.map((post) => <PostCard post={post} variant="row" as="h2" />)}
+				</div>
+			</div>
+			<BlogSidebar tags={countTags(allPosts)} activeTag={tag} />
+		</div>
+
+		<Footer />
+	</main>
+
+	<div class="post-actions">
+		<BackToTop />
+	</div>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+/** Sticky top bar shared by every blog page. */
+import { getCopy, getSite } from "@/lib/content";
+import "@/styles/blog-nav.css";
+
+interface Props {
+	current?: "posts" | "none";
+}
+
+const [copy, site] = await Promise.all([getCopy(), getSite()]);
+const { blog } = copy;
+const { current = "posts" } = Astro.props;
+---
+
+<header class="blog-nav">
+	<div class="site-shell blog-nav-inner">
+		<a class="blog-nav-brand" href="/blog/">{site.name}<span>{blog.title}</span></a>
+		<nav class="blog-nav-links" aria-label={blog.navAria}>
+			<a href="/">{blog.home}</a>
+			<a href="/blog/" aria-current={current === "posts" ? "page" : undefined}>{blog.navPosts}</a>
+		</nav>
+	</div>
+</header>

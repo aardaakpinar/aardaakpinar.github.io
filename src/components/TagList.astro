@@ -1,7 +1,6 @@
 ---
 import { tagHref } from "@/lib/posts";
-import Chip from "@/components/Chip.astro";
-import "@/styles/blog-shell.css";
+import "@/styles/blog-cards.css";
 
 interface Props {
 	tags: string[];
@@ -12,12 +11,14 @@ const { tags } = Astro.props;
 
 {
 	tags.length > 0 && (
-		<div class="blog-tags">
+		<ul class="tag-list">
 			{tags.map((tag) => (
-				<Chip class="blog-tag" href={tagHref(tag)}>
-					{tag}
-				</Chip>
+				<li>
+					<a class="tag" href={tagHref(tag)}>
+						{tag}
+					</a>
+				</li>
 			))}
-		</div>
+		</ul>
 	)
 }

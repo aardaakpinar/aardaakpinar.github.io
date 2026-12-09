@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import avatar from "@/assets/nar.png";
+import Button from "@/components/Button.astro";
+import { getCopy, getLinks, getSite } from "@/lib/content";
+import { tagHref } from "@/lib/posts";
+import "@/styles/blog-index.css";
+
+interface Props {
+	tags: [string, number][];
+	activeTag?: string;
+}
+
+const [copy, site, links] = await Promise.all([getCopy(), getSite(), getLinks()]);
+const { blog } = copy;
+const { tags, activeTag } = Astro.props;
+---
+
+<aside class="blog-aside">
+	{
+		tags.length > 0 && (
+			<section aria-labelledby="aside-topics">
+				<h2 id="aside-topics">{blog.topicsHeading}</h2>
+				<ul class="topic-list">
+					{activeTag && (
+						<li>
+							<a href="/blog/">{blog.allTopics}</a>
+						</li>
+					)}
+					{tags.map(([tag, count]) => (
+						<li>
+							<a href={tagHref(tag)} aria-current={tag === activeTag ? "true" : undefined}>
+								<span>{tag}</span>
+								<span class="topic-count">{count}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+
+	<section aria-labelledby="aside-author">
+		<h2 id="aside-author">{blog.aboutHeading}</h2>
+		<div class="author-mini">
+			<Image class="author-avatar" src={avatar} alt="" width={56} height={56} loading="lazy" decoding="async" />
+			<div>
+				<p class="author-name">{site.name}</p>
+				<p class="author-bio">{blog.authorBio}</p>
+			</div>
+		</div>
+		<ul class="author-links">
+			{links.map((link) => (
+				<li>
+					<a href={link.href} rel="me noopener" target="_blank">{link.label}</a>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section aria-labelledby="aside-follow">
+		<h2 id="aside-follow">{blog.subscribeHeading}</h2>
+		<p class="aside-text">{blog.subscribeText}</p>
+		<Button href="/rss.xml" size="sm">{blog.subscribeButton}</Button>
+	</section>
+</aside>

@@ -1,0 +1,30 @@
+---
+import { getCopy } from "@/lib/content";
+import "@/styles/blog-post.css";
+
+interface Props {
+	url: string;
+	title: string;
+}
+
+const copy = await getCopy();
+const { url, title } = Astro.props;
+const x = `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
+const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+---
+
+<section class="share" aria-labelledby="share-title">
+	<h2 id="share-title">{copy.blog.shareHeading}</h2>
+	<div class="share-actions">
+		<button type="button" class="share-btn" data-copy-link={url} data-copied={copy.blog.copied} data-label={copy.blog.copyLink}>
+			<span data-copy-label>{copy.blog.copyLink}</span>
+		</button>
+		<a class="share-btn" href={x} target="_blank" rel="noopener">{copy.blog.shareOnX}</a>
+		<a class="share-btn" href={linkedin} target="_blank" rel="noopener">{copy.blog.shareOnLinkedIn}</a>
+	</div>
+	<span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+</section>
+
+<script>
+	import "@/scripts/copy-link";
+</script>

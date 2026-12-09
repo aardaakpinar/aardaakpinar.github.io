@@ -1,65 +1,65 @@
 ---
 import BaseLayout from "@/components/BaseLayout.astro";
-import BlogList from "@/components/BlogList.astro";
-import Button from "@/components/Button.astro";
+import BlogNav from "@/components/BlogNav.astro";
+import BlogSidebar from "@/components/BlogSidebar.astro";
 import BackToTop from "@/components/BackToTop.astro";
-import Chip from "@/components/Chip.astro";
 import Footer from "@/components/Footer.astro";
-import Section from "@/components/Section.astro";
+import PostCard from "@/components/PostCard.astro";
 import { getCopy, getSite } from "@/lib/content";
-import { countTags, getPosts, tagHref } from "@/lib/posts";
-import { padCount } from "@/lib/date";
+import { countTags, getPosts } from "@/lib/posts";
 import "@/styles/blog-index.css";
 
 const [copy, site, posts] = await Promise.all([getCopy(), getSite(), getPosts()]);
 const { blog } = copy;
-const allTags = countTags(posts);
+const [latest, ...rest] = posts;
 ---
 
 <BaseLayout title={`${site.name} | ${blog.title}`} description={blog.description}>
-	<main class="site-shell">
-		<Section heading={blog.heading} as="h1" labelledby="blog-index-title" padding="page">
-			<Button slot="action" href="/">{blog.home}</Button>
+	<BlogNav current="posts" />
 
+	<main class="site-shell blog-page">
+		<header class="blog-masthead">
+			<div>
+				<h1>{blog.heading.lead} {blog.heading.accent}</h1>
+				<p>{blog.description}</p>
+			</div>
 			{
-				allTags.length > 0 && (
-					<div class="blog-filters" data-blog-filters>
-						<button
-							type="button"
-							class="blog-filter-toggle"
-							data-filter-toggle
-							aria-expanded="false"
-							aria-controls="blog-filter-panel"
-						>
-							<span class="blog-filter-toggle-label">{blog.filterLabel}</span>
-							<span class="blog-filter-toggle-value">
-								<span data-filter-value>{blog.allTags}</span>
-								<span class="blog-filter-toggle-icon" aria-hidden="true" />
-							</span>
-						</button>
-						<div class="blog-filter-panel" id="blog-filter-panel" data-filter-panel inert>
-							<div class="blog-filter-panel-inner">
-								<nav class="blog-tags" aria-label={blog.filterLabel}>
-									<Chip class="blog-tag" href="/blog/" active data-filter="">
-										{blog.allTags}<span>{padCount(posts.length)}</span>
-									</Chip>
-									{allTags.map(([tag, count]) => (
-										<Chip class="blog-tag" href={tagHref(tag)} data-filter={tag}>
-											{tag}
-											<span>{padCount(count)}</span>
-										</Chip>
-									))}
-								</nav>
-							</div>
-						</div>
-					</div>
+				posts.length > 1 && (
+					<form class="blog-search" role="search" data-blog-search>
+						<label class="visually-hidden" for="blog-search-input">{blog.searchLabel}</label>
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+						<input id="blog-search-input" type="search" name="q" placeholder={blog.searchPlaceholder} autocomplete="off" spellcheck="false" />
+					</form>
 				)
 			}
+		</header>
 
-			<BlogList posts={posts} as="h2" />
+		{
+			posts.length === 0 ? (
+				<p class="blog-empty">{blog.empty}</p>
+			) : (
+				<div class="blog-layout">
+					<div class="blog-main">
+						<PostCard post={latest} variant="lead" as="h2" searchable />
 
-			<p class="blog-filter-empty" hidden>{blog.filterEmpty}</p>
-		</Section>
+						{
+							rest.length > 0 && (
+								<section aria-labelledby="all-posts-title" data-post-list>
+									<h2 class="blog-section-title" id="all-posts-title">{blog.allPostsHeading}</h2>
+									<div class="post-list">
+										{rest.map((post) => <PostCard post={post} variant="row" as="h3" searchable />)}
+									</div>
+								</section>
+							)
+						}
+
+						<p class="blog-search-empty" role="status" hidden>{blog.searchEmpty}</p>
+					</div>
+
+					<BlogSidebar tags={countTags(posts)} />
+				</div>
+			)
+		}
 
 		<Footer />
 	</main>
@@ -69,6 +69,6 @@ const allTags = countTags(posts);
 	</div>
 
 	<script>
-		import "@/scripts/blog-filter";
+		import "@/scripts/blog-search";
 	</script>
 </BaseLayout>

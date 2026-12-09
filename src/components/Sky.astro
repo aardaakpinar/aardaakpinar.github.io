@@ -1,11 +1,18 @@
 ---
 /** Decorative seasonal / night-sky layer. Mount inside a `position: relative` parent. */
-import "@/styles/sky.css";
 ---
 
-<div class="sky" aria-hidden="true"></div>
-<div class="rain-container" aria-hidden="true"></div>
+<div class="hero-sky" data-sky-root aria-hidden="true"></div>
 
 <script>
-	import "@/scripts/sky";
+	import "atmosky/style.css";
+	import { createSky } from "atmosky";
+
+	const root = document.querySelector<HTMLElement>("[data-sky-root]");
+	if (root) {
+		createSky(root, {
+			preset: "northern-temperate",
+			events: [{ date: "09-12", effect: "fireworks" }],
+		});
+	}
 </script>

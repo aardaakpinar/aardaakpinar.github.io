@@ -1,6 +1,7 @@
 ---
 import { getCopy } from "@/lib/content";
 import { postHref } from "@/lib/posts";
+import "@/styles/blog-post.css";
 
 interface Neighbor {
 	slug: string;
@@ -18,15 +19,17 @@ const { newer, older } = Astro.props;
 
 {
 	(newer || older) && (
-		<nav class="blog-post-nav" aria-label={copy.blog.moreAria}>
-			{newer && (
-				<a class="post-link" href={postHref(newer.slug)}>
+		<nav class="post-pager" aria-label={copy.blog.moreAria}>
+			{newer ? (
+				<a class="pager-link" href={postHref(newer.slug)} rel="prev">
 					<small>{copy.blog.newer}</small>
 					<span>{newer.title}</span>
 				</a>
+			) : (
+				<span />
 			)}
 			{older && (
-				<a class="post-link next" href={postHref(older.slug)}>
+				<a class="pager-link pager-link--next" href={postHref(older.slug)} rel="next">
 					<small>{copy.blog.older}</small>
 					<span>{older.title}</span>
 				</a>
