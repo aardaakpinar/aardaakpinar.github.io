@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/components/BaseLayout.astro";
+import BlogNav from "@/components/BlogNav.astro";
 import Hero from "@/components/Hero.astro";
 import About from "@/components/About.astro";
 import Projects from "@/components/Projects.astro";
@@ -10,6 +11,7 @@ import Analytics from "@/components/Analytics.astro";
 ---
 
 <BaseLayout>
+	<BlogNav current="home" revealOnScroll />
 	<main class="site-shell">
 		<Hero />
 		<About />

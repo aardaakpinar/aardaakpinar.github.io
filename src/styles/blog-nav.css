@@ -1,4 +1,4 @@
-/* Sticky top bar for every blog page. */
+/* Sticky top bar for the home and blog pages. */
 .blog-nav {
 	position: sticky;
 	top: 0;
@@ -7,6 +7,22 @@
 	background: var(--color-glass);
 	-webkit-backdrop-filter: blur(var(--backdrop-blur)) saturate(1.15);
 	backdrop-filter: blur(var(--backdrop-blur)) saturate(1.15);
+}
+.blog-nav--reveal-on-scroll {
+	position: fixed;
+	top: 0;
+	right: 0;
+	left: 0;
+	width: 100%;
+	transition:
+		opacity var(--duration-fast) var(--ease-standard),
+		transform var(--duration-fast) var(--ease-standard);
+}
+.blog-nav--reveal-on-scroll:not(.is-visible) {
+	opacity: 0;
+	transform: translateY(-100%);
+	pointer-events: none;
+	visibility: hidden;
 }
 .blog-nav-inner {
 	display: flex;

@@ -1,23 +1,34 @@
 ---
-/** Sticky top bar shared by every blog page. */
+/** Sticky top bar shared by the home and blog pages. */
 import { getCopy, getSite } from "@/lib/content";
 import "@/styles/blog-nav.css";
 
 interface Props {
-	current?: "posts" | "none";
+	current?: "home" | "posts" | "none";
+	revealOnScroll?: boolean;
 }
 
 const [copy, site] = await Promise.all([getCopy(), getSite()]);
 const { blog } = copy;
-const { current = "posts" } = Astro.props;
+const { current = "posts", revealOnScroll = false } = Astro.props;
 ---
 
-<header class="blog-nav">
+<header class:list={["blog-nav", { "blog-nav--reveal-on-scroll": revealOnScroll }]}>
 	<div class="site-shell blog-nav-inner">
-		<a class="blog-nav-brand" href="/blog/">{site.name}<span>{blog.title}</span></a>
+		<a class="blog-nav-brand" href={current === "home" ? "/" : "/blog/"}>
+			{site.name}
+			{current !== "home" && <span>{blog.title}</span>}
+		</a>
 		<nav class="blog-nav-links" aria-label={blog.navAria}>
-			<a href="/">{blog.home}</a>
-			<a href="/blog/" aria-current={current === "posts" ? "page" : undefined}>{blog.navPosts}</a>
+			<a href="/" aria-current={current === "home" ? "page" : undefined}>{blog.home}</a>
+			<a href="/blog/" aria-current={current === "posts" ? "page" : undefined}>
+				{blog.navPosts}
+			</a>
+			<a href="/ders">Lessons</a>
 		</nav>
 	</div>
 </header>
+
+<script>
+	import "@/scripts/home-nav";
+</script>
