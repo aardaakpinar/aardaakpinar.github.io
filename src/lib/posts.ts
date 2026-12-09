@@ -74,4 +74,3 @@ export function relatedPosts(post: Post, posts: Post[], limit = 2): Post[] {
 }
 
 /** Text the client-side search matches against. */
-export const searchText = (post: Post) => [post.title, post.description, ...post.tags].join(" ").toLowerCase();
