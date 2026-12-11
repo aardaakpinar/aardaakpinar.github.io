@@ -94,6 +94,8 @@ const copy = defineCollection({
 			home: z.string(),
 			navAria: z.string(),
 			navPosts: z.string(),
+			menu: z.string(),
+			menuClose: z.string(),
 			empty: z.string(),
 			topicsHeading: z.string(),
 			allTopics: z.string(),

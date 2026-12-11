@@ -19,16 +19,41 @@ const { current = "posts", revealOnScroll = false } = Astro.props;
 			{site.name}
 			{current !== "home" && <span>{blog.title}</span>}
 		</a>
-		<nav class="blog-nav-links" aria-label={blog.navAria}>
-			<a href="/" aria-current={current === "home" ? "page" : undefined}>{blog.home}</a>
-			<a href="/blog/" aria-current={current === "posts" ? "page" : undefined}>
-				{blog.navPosts}
-			</a>
-			<a href="/ders">Lessons</a>
-		</nav>
+		<div class="blog-nav-actions">
+			<nav class="blog-nav-links" aria-label={blog.navAria}>
+				<a href="/" aria-current={current === "home" ? "page" : undefined}>{blog.home}</a>
+				<a href="/blog/" aria-current={current === "posts" ? "page" : undefined}>
+					{blog.navPosts}
+				</a>
+				<a href="/ders">Lessons</a>
+			</nav>
+			<button type="button" class="blog-nav-toggle" data-site-menu-open aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog" aria-label={blog.menu}>
+				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+			</button>
+		</div>
 	</div>
 </header>
 
+<dialog class="site-menu" id="site-menu" data-site-menu aria-label={blog.navAria}>
+	<div class="site-menu-panel">
+		<div class="site-menu-head">
+			<span class="site-menu-brand">
+				{site.name}
+				{current !== "home" && <span>{blog.title}</span>}
+			</span>
+			<button type="button" class="site-menu-close" data-site-menu-close aria-label={blog.menuClose}>
+				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+			</button>
+		</div>
+		<nav class="site-menu-links" aria-label={blog.navAria}>
+			<a href="/" aria-current={current === "home" ? "page" : undefined}>{blog.home}</a>
+			<a href="/blog/" aria-current={current === "posts" ? "page" : undefined}>{blog.navPosts}</a>
+			<a href="/ders">Lessons</a>
+		</nav>
+	</div>
+</dialog>
+
 <script>
 	import "@/scripts/home-nav";
+	import "@/scripts/site-menu";
 </script>

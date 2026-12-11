@@ -63,6 +63,8 @@
 		"home": "Home",
 		"navAria": "Blog navigation",
 		"navPosts": "Blog",
+		"menu": "Menu",
+		"menuClose": "Close menu",
 		"empty": "No posts yet, check back soon.",
 		"topicsHeading": "Topics",
 		"allTopics": "All topics",
