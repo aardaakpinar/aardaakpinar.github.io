@@ -4,6 +4,10 @@ const openButton = document.querySelector<HTMLButtonElement>("[data-site-menu-op
 const closeButton = document.querySelector<HTMLButtonElement>("[data-site-menu-close]");
 
 if (menu && openButton) {
+	const setPageLocked = (locked: boolean) => {
+		document.documentElement.classList.toggle("site-menu-open", locked);
+	};
+
 	const close = () => {
 		if (menu.open) menu.close();
 	};
@@ -11,10 +15,12 @@ if (menu && openButton) {
 	openButton.addEventListener("click", () => {
 		if (menu.open) return;
 		menu.showModal();
+		setPageLocked(true);
 		openButton.setAttribute("aria-expanded", "true");
 	});
 
 	menu.addEventListener("close", () => {
+		setPageLocked(false);
 		openButton.setAttribute("aria-expanded", "false");
 	});
 
