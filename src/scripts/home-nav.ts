@@ -6,3 +6,5 @@ const updateVisibility = () => {
 
 window.addEventListener("scroll", updateVisibility, { passive: true });
 updateVisibility();
+
+export {};

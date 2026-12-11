@@ -1,4 +1,4 @@
-/* Blog index and tag pages: masthead, search, post list, sidebar. */
+/* Blog index and tag pages: masthead, post list, sidebar. */
 
 .blog-masthead {
 	display: flex;
@@ -35,12 +35,6 @@
 }
 .blog-main > * + * {
 	margin-top: 56px;
-}
-.blog-section-title {
-	margin: 0 0 20px;
-	font-size: 22px;
-	font-weight: var(--weight-bold);
-	letter-spacing: -0.02em;
 }
 .blog-main .post-list > .post-row:first-child {
 	border-top: 0;

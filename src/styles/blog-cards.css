@@ -1,4 +1,4 @@
-/* Tags, post meta and the three post-card shapes: lead, row, card. */
+/* Tags, post meta and the post row. */
 
 .tag-list {
 	position: relative;
@@ -71,9 +71,7 @@
 	position: absolute;
 	inset: 0;
 }
-.post-lead:hover .post-title a,
-.post-row:hover .post-title a,
-.post-card:hover .post-title a {
+.post-row:hover .post-title a {
 	color: var(--acid);
 }
 .post-excerpt {
@@ -85,47 +83,6 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-}
-
-/* Lead: the newest post, shown large. */
-.post-lead {
-	position: relative;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-	overflow: hidden;
-	border: 1px solid var(--line);
-	border-radius: var(--radius-lg);
-	background: var(--panel);
-	transition: border-color var(--duration-fast) var(--ease-standard);
-}
-.post-lead:hover {
-	border-color: var(--color-accent-line);
-}
-.post-lead .post-thumb {
-	min-height: 280px;
-	border-right: 1px solid var(--line);
-}
-.post-lead .post-body {
-	justify-content: center;
-	gap: 14px;
-	padding: clamp(24px, 3.4vw, 40px);
-}
-.post-badge {
-	margin: 0;
-	padding: 3px 11px;
-	border-radius: var(--radius-pill);
-	background: var(--acid);
-	color: var(--color-background);
-	font-size: 13px;
-	font-weight: var(--weight-bold);
-	line-height: 1.5;
-}
-.post-lead .post-title {
-	font-size: clamp(26px, 3vw, 38px);
-	line-height: 1.1;
-}
-.post-lead .post-excerpt {
-	font-size: 17px;
 }
 
 /* Row: the standard list item. */
@@ -158,36 +115,6 @@
 	font-size: 16px;
 }
 
-/* Card: compact vertical card (related posts). */
-.post-card {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	gap: 14px;
-}
-.post-card .post-thumb {
-	aspect-ratio: 16 / 9;
-	border: 1px solid var(--line);
-	border-radius: var(--radius-md);
-}
-.post-card .post-body {
-	gap: 6px;
-}
-.post-card .post-title {
-	font-size: 19px;
-}
-
-@media (max-width: 820px) {
-	.post-lead {
-		grid-template-columns: minmax(0, 1fr);
-	}
-	.post-lead .post-thumb {
-		min-height: 0;
-		aspect-ratio: 16 / 8;
-		border-right: 0;
-		border-bottom: 1px solid var(--line);
-	}
-}
 @media (max-width: 620px) {
 	.post-row {
 		grid-template-columns: minmax(0, 1fr);

@@ -16,7 +16,7 @@ export interface Post {
 
 const WORDS_PER_MINUTE = 200;
 
-export const readingMinutes = (body = "") => Math.max(1, Math.ceil(body.split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE));
+const readingMinutes = (body = "") => Math.max(1, Math.ceil(body.split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE));
 
 /** Fill a `{key}` template from content/copy.json: fill("{n} min read", { n: 4 }). */
 export const fill = (template: string, values: Record<string, string | number>) =>
@@ -29,7 +29,7 @@ export const slugify = (value: string) =>
 		.replace(/[^\p{L}\p{N}]+/gu, "-")
 		.replace(/^-+|-+$/g, "");
 
-export const postSlug = (entry: BlogEntry) => entry.data.slug ?? entry.id;
+const postSlug = (entry: BlogEntry) => entry.data.slug ?? entry.id;
 
 export const postHref = (slug: string) => `/blog/${slug}/`;
 
@@ -64,13 +64,3 @@ export function countTags(posts: Post[]): [string, number][] {
 	}
 	return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
-
-/** Posts that share the most tags with `post`; newest posts fill any remaining slots. */
-export function relatedPosts(post: Post, posts: Post[], limit = 2): Post[] {
-	const others = posts.filter((candidate) => candidate.slug !== post.slug);
-	const shared = (candidate: Post) => candidate.tags.filter((tag) => post.tags.includes(tag)).length;
-	// `posts` is already newest first and sort is stable, so ties stay in date order.
-	return [...others].sort((a, b) => shared(b) - shared(a)).slice(0, limit);
-}
-
-/** Text the client-side search matches against. */

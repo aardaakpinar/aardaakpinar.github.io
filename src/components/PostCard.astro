@@ -1,10 +1,7 @@
 ---
 /**
- * One post in three shapes:
- *  - "lead": the big card at the top of the blog,
- *  - "row": the default list item,
- *  - "card": a compact vertical card (related posts).
- * Titles are stretched links, so the whole card is clickable.
+ * A post row: cover, meta, title, excerpt and tags.
+ * The title link is stretched, so the whole row is clickable.
  */
 import { getCopy } from "@/lib/content";
 import { formatBlogDate } from "@/lib/date";
@@ -15,23 +12,21 @@ import "@/styles/blog-cards.css";
 
 interface Props {
 	post: Post;
-	variant?: "lead" | "row" | "card";
 	/** Heading level for the title; depends on where the list sits in the page outline. */
 	as?: "h2" | "h3";
 }
 
 const copy = await getCopy();
-const { post, variant = "row", as: Title = "h3" } = Astro.props;
+const { post, as: Title = "h3" } = Astro.props;
 const href = postHref(post.slug);
 const minutes = fill(copy.blog.minutesRead, { n: post.minutes });
 ---
 
-<article class={`post-${variant}`}>
+<article class="post-row">
 	<div class="post-thumb" aria-hidden="true">
 		<PostCover seed={post.slug} />
 	</div>
 	<div class="post-body">
-		{variant === "lead" && <p class="post-badge">{copy.blog.latest}</p>}
 		<p class="post-meta">
 			<time datetime={post.publishedAt.toISOString()}>{formatBlogDate(post.publishedAt)}</time>
 			<span>{minutes}</span>
@@ -39,7 +34,7 @@ const minutes = fill(copy.blog.minutesRead, { n: post.minutes });
 		<Title class="post-title">
 			<a href={href}>{post.title}</a>
 		</Title>
-		{variant !== "card" && <p class="post-excerpt">{post.description}</p>}
-		{variant !== "card" && <TagList tags={post.tags} />}
+		<p class="post-excerpt">{post.description}</p>
+		<TagList tags={post.tags} />
 	</div>
 </article>
