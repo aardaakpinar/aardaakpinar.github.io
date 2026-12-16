@@ -3,7 +3,6 @@ title: "Why Write Instead of Making Videos?"
 slug: "why-write"
 publishedAt: 2026-09-28
 description: "I kept trying to fit every idea into a video. Eventually I admitted the format was getting in the way, so I started writing instead."
-tags: ["thoughts"]
 ---
 
 For a long time, I tried to share everything through YouTube. I liked the idea of it: talking through a project, showing how something works, putting a face to the work. But forcing every idea into a video format made the whole process much heavier than it needed to be. Between recording, filming, and editing, even a small thought could take days to publish.

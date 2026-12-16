@@ -3,7 +3,7 @@ title: "Why Should We Be Curious?"
 slug: "why-should-we-be-curious"
 publishedAt: 2026-11-23
 description: "Security research is the adult form of childhood curiosity"
-tags: ["thoughts", "cybersecurity"]
+tags: ["cybersecurity"]
 ---
 
 As children, we all tried to cross a boundary. Most of us couldn't, but the attempt taught us something. Security research is the adult form of that instinct: trying to understand how something works, and then asking, "So how could this break?"
