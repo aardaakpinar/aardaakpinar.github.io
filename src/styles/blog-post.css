@@ -152,6 +152,9 @@
 .prose h3 + * {
 	margin-top: 0.8em;
 }
+.prose p {
+	text-align: justify;
+}
 .prose strong {
 	font-weight: 600;
 }
