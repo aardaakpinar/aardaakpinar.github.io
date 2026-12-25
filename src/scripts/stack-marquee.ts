@@ -1,4 +1,6 @@
-/** Auto-scrolls the tech stack marquee and lets visitors drag it in either direction. */
+/** Auto-scrolls the tech stack marquee and lets visitors drag it in either direction.
+ * Auto-scroll stays on even with reduced-motion preferences; mouse hover pauses it.
+ */
 
 const LOOP_SECONDS = 32;
 const MOMENTUM_DECAY = 0.92;
@@ -10,7 +12,7 @@ export function initStackMarquee() {
 	const track = marquee?.querySelector<HTMLElement>(".stack-track");
 	if (!marquee || !track) return;
 
-	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 	let halfWidth = 0;
 	let autoSpeed = 0;
 	let offset = 0;
@@ -40,7 +42,7 @@ export function initStackMarquee() {
 		previous = now;
 
 		if (!dragging) {
-			const idleSpeed = hovered || reducedMotion.matches ? 0 : autoSpeed;
+			const idleSpeed = hovered ? 0 : autoSpeed;
 			const speed = idleSpeed + velocity;
 			if (delta > 0 && speed !== 0) {
 				offset += speed * delta;
@@ -92,11 +94,15 @@ export function initStackMarquee() {
 	marquee.addEventListener("pointercancel", end);
 	marquee.addEventListener("lostpointercapture", end);
 	marquee.addEventListener("dragstart", (event) => event.preventDefault());
-	marquee.addEventListener("mouseenter", () => {
-		hovered = true;
+	// Only real mouse pointers pause the scroll; touch taps fire enter events and would leave it stuck.
+	marquee.addEventListener("pointerenter", (event) => {
+		if (event.pointerType === "mouse" && finePointer.matches) hovered = true;
 	});
-	marquee.addEventListener("mouseleave", () => {
-		hovered = false;
+	marquee.addEventListener("pointerleave", (event) => {
+		if (event.pointerType === "mouse") hovered = false;
+	});
+	finePointer.addEventListener("change", (event) => {
+		if (!event.matches) hovered = false;
 	});
 
 	new ResizeObserver(measure).observe(track);
